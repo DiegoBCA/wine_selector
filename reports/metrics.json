@@ -1,0 +1,520 @@
+{
+  "config": {
+    "uci_dataset_id": 186,
+    "quality_threshold": 7,
+    "test_size": 0.2,
+    "random_state": 42,
+    "pca_variance_threshold": 0.95,
+    "cv_folds": 5
+  },
+  "dataset_audit": {
+    "n_samples": 6497,
+    "n_features": 11,
+    "feature_names": [
+      "fixed_acidity",
+      "volatile_acidity",
+      "citric_acid",
+      "residual_sugar",
+      "chlorides",
+      "free_sulfur_dioxide",
+      "total_sulfur_dioxide",
+      "density",
+      "pH",
+      "sulphates",
+      "alcohol"
+    ],
+    "missing_values_total": 0,
+    "missing_by_column": {
+      "fixed_acidity": 0,
+      "volatile_acidity": 0,
+      "citric_acid": 0,
+      "residual_sugar": 0,
+      "chlorides": 0,
+      "free_sulfur_dioxide": 0,
+      "total_sulfur_dioxide": 0,
+      "density": 0,
+      "pH": 0,
+      "sulphates": 0,
+      "alcohol": 0
+    },
+    "duplicate_rows": 1179,
+    "quality_distribution": {
+      "3": 30,
+      "4": 216,
+      "5": 2138,
+      "6": 2836,
+      "7": 1079,
+      "8": 193,
+      "9": 5
+    },
+    "binary_distribution": {
+      "bad_count": 5220,
+      "good_count": 1277,
+      "bad_pct": 80.34,
+      "good_pct": 19.66,
+      "imbalance_ratio": 4.09
+    }
+  },
+  "split": {
+    "train_samples": 5197,
+    "test_samples": 1300,
+    "train_good_count": 1021,
+    "test_good_count": 256
+  },
+  "dimensionality_reduction": {
+    "original_features": 11,
+    "pca_2d_pc1_variance": 0.2756,
+    "pca_2d_pc2_variance": 0.2277,
+    "pca_2d_cumulative_variance": 0.5033,
+    "pca_95_components": 9,
+    "pca_95_cumulative_variance": 0.9765,
+    "explained_variance_ratio": [
+      0.2756,
+      0.2277,
+      0.1413,
+      0.0889,
+      0.0649,
+      0.0555,
+      0.0473,
+      0.0448,
+      0.0306,
+      0.0205,
+      0.003
+    ],
+    "cumulative_variance_ratio": [
+      0.2756,
+      0.5033,
+      0.6446,
+      0.7335,
+      0.7983,
+      0.8538,
+      0.9011,
+      0.9458,
+      0.9765,
+      0.997,
+      1.0
+    ],
+    "tsne_sample_size": 1000,
+    "tsne_perplexity": 30,
+    "tsne_max_iter": 1000
+  },
+  "kmeans_clustering": {
+    "k_sweep": [
+      {
+        "k": 2,
+        "silhouette_score": 0.2771,
+        "inertia": 44877.45
+      },
+      {
+        "k": 3,
+        "silhouette_score": 0.2342,
+        "inertia": 36488.92
+      },
+      {
+        "k": 4,
+        "silhouette_score": 0.2461,
+        "inertia": 32649.27
+      },
+      {
+        "k": 5,
+        "silhouette_score": 0.1772,
+        "inertia": 30563.66
+      },
+      {
+        "k": 6,
+        "silhouette_score": 0.1836,
+        "inertia": 28624.31
+      }
+    ],
+    "k2_silhouette": 0.2771,
+    "k2_ari_vs_quality": -0.0399,
+    "k2_nmi_vs_quality": 0.0101,
+    "k2_purity_vs_quality": 0.8035,
+    "k2_contingency_vs_quality": {
+      "0": {
+        "0": 1158,
+        "1": 3018
+      },
+      "1": {
+        "0": 171,
+        "1": 850
+      }
+    },
+    "k2_ari_vs_color": 0.9427,
+    "k2_nmi_vs_color": 0.878,
+    "k2_purity_vs_color": 0.9863,
+    "k2_contingency_vs_color": {
+      "red": {
+        "0": 1278,
+        "1": 20
+      },
+      "white": {
+        "0": 51,
+        "1": 3848
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "Dummy (Majority Class)",
+      "accuracy": 0.8031,
+      "precision_good": 0.0,
+      "recall_good": 0.0,
+      "f1_good": 0.0,
+      "f1_macro": 0.4454,
+      "f1_weighted": 0.7154,
+      "roc_auc": 0.5,
+      "pr_auc": 0.1969,
+      "cv_accuracy_mean": 0.8035,
+      "cv_accuracy_std": 0.0003,
+      "cv_f1_mean": 0.0,
+      "cv_f1_std": 0.0,
+      "cv_roc_auc_mean": 0.5,
+      "cv_roc_auc_std": 0.0,
+      "cv_pr_auc_mean": 0.1965,
+      "cv_pr_auc_std": 0.0003,
+      "train_time_sec": 0.0002,
+      "tn": 1044,
+      "fp": 0,
+      "fn": 256,
+      "tp": 0,
+      "classification_report": {
+        "0": {
+          "precision": 0.803076923076923,
+          "recall": 1.0,
+          "f1-score": 0.8907849829351536,
+          "support": 1044.0
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 256.0
+        },
+        "accuracy": 0.803076923076923,
+        "macro avg": {
+          "precision": 0.4015384615384615,
+          "recall": 0.5,
+          "f1-score": 0.4453924914675768,
+          "support": 1300.0
+        },
+        "weighted avg": {
+          "precision": 0.6449325443786982,
+          "recall": 0.803076923076923,
+          "f1-score": 0.7153688632186926,
+          "support": 1300.0
+        }
+      }
+    },
+    {
+      "model": "Logistic Regression (Full)",
+      "accuracy": 0.7169,
+      "precision_good": 0.3876,
+      "recall_good": 0.7539,
+      "f1_good": 0.5119,
+      "f1_macro": 0.6563,
+      "f1_weighted": 0.7438,
+      "roc_auc": 0.8003,
+      "pr_auc": 0.5157,
+      "cv_accuracy_mean": 0.7277,
+      "cv_accuracy_std": 0.0054,
+      "cv_f1_mean": 0.5272,
+      "cv_f1_std": 0.0197,
+      "cv_roc_auc_mean": 0.8102,
+      "cv_roc_auc_std": 0.0197,
+      "cv_pr_auc_mean": 0.4858,
+      "cv_pr_auc_std": 0.0308,
+      "train_time_sec": 0.0032,
+      "tn": 739,
+      "fp": 305,
+      "fn": 63,
+      "tp": 193,
+      "classification_report": {
+        "0": {
+          "precision": 0.9214463840399002,
+          "recall": 0.7078544061302682,
+          "f1-score": 0.800650054171181,
+          "support": 1044.0
+        },
+        "1": {
+          "precision": 0.38755020080321284,
+          "recall": 0.75390625,
+          "f1-score": 0.5119363395225465,
+          "support": 256.0
+        },
+        "accuracy": 0.7169230769230769,
+        "macro avg": {
+          "precision": 0.6544982924215565,
+          "recall": 0.7308803280651341,
+          "f1-score": 0.6562931968468637,
+          "support": 1300.0
+        },
+        "weighted avg": {
+          "precision": 0.8163099048794449,
+          "recall": 0.7169230769230769,
+          "f1-score": 0.7437956611326807,
+          "support": 1300.0
+        }
+      }
+    },
+    {
+      "model": "Random Forest (Full)",
+      "accuracy": 0.8846,
+      "precision_good": 0.7137,
+      "recall_good": 0.6914,
+      "f1_good": 0.7024,
+      "f1_macro": 0.8154,
+      "f1_weighted": 0.8839,
+      "roc_auc": 0.9104,
+      "pr_auc": 0.7907,
+      "cv_accuracy_mean": 0.8709,
+      "cv_accuracy_std": 0.0076,
+      "cv_f1_mean": 0.6799,
+      "cv_f1_std": 0.022,
+      "cv_roc_auc_mean": 0.9141,
+      "cv_roc_auc_std": 0.0135,
+      "cv_pr_auc_mean": 0.7759,
+      "cv_pr_auc_std": 0.0264,
+      "train_time_sec": 0.3397,
+      "tn": 973,
+      "fp": 71,
+      "fn": 79,
+      "tp": 177,
+      "classification_report": {
+        "0": {
+          "precision": 0.9249049429657795,
+          "recall": 0.9319923371647509,
+          "f1-score": 0.9284351145038168,
+          "support": 1044.0
+        },
+        "1": {
+          "precision": 0.7137096774193549,
+          "recall": 0.69140625,
+          "f1-score": 0.7023809523809523,
+          "support": 256.0
+        },
+        "accuracy": 0.8846153846153846,
+        "macro avg": {
+          "precision": 0.8193073101925672,
+          "recall": 0.8116992935823755,
+          "f1-score": 0.8154080334423845,
+          "support": 1300.0
+        },
+        "weighted avg": {
+          "precision": 0.8833157214427912,
+          "recall": 0.8846153846153846,
+          "f1-score": 0.8839198333473143,
+          "support": 1300.0
+        }
+      }
+    },
+    {
+      "model": "Random Forest (PCA 95%)",
+      "accuracy": 0.8723,
+      "precision_good": 0.6705,
+      "recall_good": 0.6914,
+      "f1_good": 0.6808,
+      "f1_macro": 0.8005,
+      "f1_weighted": 0.873,
+      "roc_auc": 0.9089,
+      "pr_auc": 0.7894,
+      "cv_accuracy_mean": 0.8605,
+      "cv_accuracy_std": 0.0139,
+      "cv_f1_mean": 0.6527,
+      "cv_f1_std": 0.0364,
+      "cv_roc_auc_mean": 0.8975,
+      "cv_roc_auc_std": 0.0152,
+      "cv_pr_auc_mean": 0.7476,
+      "cv_pr_auc_std": 0.0306,
+      "train_time_sec": 0.4189,
+      "tn": 957,
+      "fp": 87,
+      "fn": 79,
+      "tp": 177,
+      "classification_report": {
+        "0": {
+          "precision": 0.9237451737451737,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9201923076923076,
+          "support": 1044.0
+        },
+        "1": {
+          "precision": 0.6704545454545454,
+          "recall": 0.69140625,
+          "f1-score": 0.6807692307692308,
+          "support": 256.0
+        },
+        "accuracy": 0.8723076923076923,
+        "macro avg": {
+          "precision": 0.7970998595998595,
+          "recall": 0.8040364583333333,
+          "f1-score": 0.8004807692307692,
+          "support": 1300.0
+        },
+        "weighted avg": {
+          "precision": 0.8738664038664039,
+          "recall": 0.8723076923076923,
+          "f1-score": 0.8730443786982248,
+          "support": 1300.0
+        }
+      }
+    },
+    {
+      "model": "SVC (Full)",
+      "accuracy": 0.7369,
+      "precision_good": 0.4154,
+      "recall_good": 0.8242,
+      "f1_good": 0.5524,
+      "f1_macro": 0.683,
+      "f1_weighted": 0.7623,
+      "roc_auc": 0.8518,
+      "pr_auc": 0.5465,
+      "cv_accuracy_mean": 0.7572,
+      "cv_accuracy_std": 0.0167,
+      "cv_f1_mean": 0.5765,
+      "cv_f1_std": 0.0215,
+      "cv_roc_auc_mean": 0.8577,
+      "cv_roc_auc_std": 0.0142,
+      "cv_pr_auc_mean": 0.5626,
+      "cv_pr_auc_std": 0.0321,
+      "train_time_sec": 0.1721,
+      "tn": 747,
+      "fp": 297,
+      "fn": 45,
+      "tp": 211,
+      "classification_report": {
+        "0": {
+          "precision": 0.9431818181818182,
+          "recall": 0.7155172413793104,
+          "f1-score": 0.8137254901960784,
+          "support": 1044.0
+        },
+        "1": {
+          "precision": 0.4153543307086614,
+          "recall": 0.82421875,
+          "f1-score": 0.5523560209424084,
+          "support": 256.0
+        },
+        "accuracy": 0.7369230769230769,
+        "macro avg": {
+          "precision": 0.6792680744452398,
+          "recall": 0.7698679956896552,
+          "f1-score": 0.6830407555692435,
+          "support": 1300.0
+        },
+        "weighted avg": {
+          "precision": 0.8392404052640273,
+          "recall": 0.7369230769230769,
+          "f1-score": 0.7622558100968941,
+          "support": 1300.0
+        }
+      }
+    },
+    {
+      "model": "SVC (PCA 95%)",
+      "accuracy": 0.7246,
+      "precision_good": 0.4023,
+      "recall_good": 0.8203,
+      "f1_good": 0.5398,
+      "f1_macro": 0.6717,
+      "f1_weighted": 0.7516,
+      "roc_auc": 0.8435,
+      "pr_auc": 0.5324,
+      "cv_accuracy_mean": 0.7408,
+      "cv_accuracy_std": 0.0176,
+      "cv_f1_mean": 0.5579,
+      "cv_f1_std": 0.0187,
+      "cv_roc_auc_mean": 0.8498,
+      "cv_roc_auc_std": 0.0142,
+      "cv_pr_auc_mean": 0.5359,
+      "cv_pr_auc_std": 0.032,
+      "train_time_sec": 0.163,
+      "tn": 732,
+      "fp": 312,
+      "fn": 46,
+      "tp": 210,
+      "classification_report": {
+        "0": {
+          "precision": 0.9408740359897172,
+          "recall": 0.7011494252873564,
+          "f1-score": 0.8035126234906695,
+          "support": 1044.0
+        },
+        "1": {
+          "precision": 0.40229885057471265,
+          "recall": 0.8203125,
+          "f1-score": 0.5398457583547558,
+          "support": 256.0
+        },
+        "accuracy": 0.7246153846153847,
+        "macro avg": {
+          "precision": 0.671586443282215,
+          "recall": 0.7607309626436782,
+          "f1-score": 0.6716791909227127,
+          "support": 1300.0
+        },
+        "weighted avg": {
+          "precision": 0.8348161533233779,
+          "recall": 0.7246153846153847,
+          "f1-score": 0.7515905331254433,
+          "support": 1300.0
+        }
+      }
+    }
+  ],
+  "feature_importances": [
+    {
+      "feature": "alcohol",
+      "importance": 0.1984
+    },
+    {
+      "feature": "density",
+      "importance": 0.1182
+    },
+    {
+      "feature": "volatile_acidity",
+      "importance": 0.0982
+    },
+    {
+      "feature": "chlorides",
+      "importance": 0.0836
+    },
+    {
+      "feature": "residual_sugar",
+      "importance": 0.0809
+    },
+    {
+      "feature": "citric_acid",
+      "importance": 0.075
+    },
+    {
+      "feature": "total_sulfur_dioxide",
+      "importance": 0.0749
+    },
+    {
+      "feature": "sulphates",
+      "importance": 0.0733
+    },
+    {
+      "feature": "free_sulfur_dioxide",
+      "importance": 0.0683
+    },
+    {
+      "feature": "pH",
+      "importance": 0.0669
+    },
+    {
+      "feature": "fixed_acidity",
+      "importance": 0.0623
+    }
+  ],
+  "figures": [
+    "reports/figures/class_distribution.png",
+    "reports/figures/pca_tsne_projection.png",
+    "reports/figures/kmeans_clustering.png",
+    "reports/figures/model_comparison.png",
+    "reports/figures/roc_pr_curves.png",
+    "reports/figures/confusion_matrices.png",
+    "reports/figures/feature_importance.png"
+  ]
+}
