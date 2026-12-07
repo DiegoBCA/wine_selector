@@ -1,4 +1,4 @@
-readme_content = """# README: Wine Quality Machine Learning Project
+
 
 ## Overview
 This project applies machine learning techniques to the **Wine Quality Dataset** from the UCI Machine Learning Repository. The main objective is to classify wines into two categories (Good Quality vs. Bad Quality) using various data preprocessing, visualization, clustering, and classification methods.
